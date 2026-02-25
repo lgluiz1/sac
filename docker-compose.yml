@@ -1,0 +1,20 @@
+version: '3.9'
+
+services:
+
+  app:
+    build: .
+    container_name: atendimento_app
+    command: daphne -b 0.0.0.0 -p 8076 core.asgi:application
+    volumes:
+      - .:/app
+    ports:
+      - "8076:8076"
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7
+    container_name: atendimento_redis
+    ports:
+      - "6379:6379"
