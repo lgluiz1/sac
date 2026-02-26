@@ -26,10 +26,10 @@ SECRET_KEY = 'django-insecure-nf3q&93+ebsse9yk78$@rcquq=p(ynz2ns7w!%!5o_swf5f3j#
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', '127.0.0.1,localhost,0.0.0.0,5065-191-241-65-196.ngrok-free.app,').split(',')
+ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', '127.0.0.1,localhost,0.0.0.0,6360-45-184-161-174.ngrok-free.app,').split(',')
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://5065-191-241-65-196.ngrok-free.app",
+    "https://6360-45-184-161-174.ngrok-free.app",
 ]
 # Application definition
 
@@ -81,7 +81,7 @@ CHANNEL_LAYERS = {
     "default": {
         "BACKEND": "channels_redis.core.RedisChannelLayer",
         "CONFIG": {
-            "hosts": [("127.0.0.1", 6379)],
+            "hosts": [("redis", 6379)],  # 👈 nome do serviço no docker-compose
         },
     },
 }
@@ -106,6 +106,7 @@ DATABASES = {
         'OPTIONS': {
             'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
             'charset': 'utf8mb4',
+            'use_unicode': True,
         },
     }
 }
